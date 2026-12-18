@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calci — Add or subtract two numbers</title>
+  <meta name="description" content="Calci is a two-number calculator you run on your machine. A Next.js page posts JSON to a Go Gin API, which adds or subtracts and returns the result.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/Calci/">
+  <meta property="og:title" content="Calci">
+  <meta property="og:description" content="Calci is a two-number calculator you run on your machine. A Next.js page posts JSON to a Go Gin API, which adds or subtracts and returns the result.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/Calci/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Calci</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Go · Gin · Next.js</p>
+          <h1 id="content" tabindex="-1">Calci</h1>
+          <p class="tagline">Enter two numbers. The Go API adds or subtracts them, and the page shows the result.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Go</li>
+            <li>Gin</li>
+            <li>Next.js</li>
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Tailwind CSS</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/Calci">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="36" y="22" width="88" height="116" rx="6" stroke="#ffffff" stroke-width="3"/>
+            <rect x="48" y="34" width="64" height="22" stroke="#e10600" stroke-width="3"/>
+            <g fill="#ffffff">
+              <rect x="48" y="68" width="14" height="14"/>
+              <rect x="68" y="68" width="14" height="14"/>
+              <rect x="88" y="68" width="14" height="14"/>
+              <rect x="48" y="88" width="14" height="14"/>
+              <rect x="68" y="88" width="14" height="14"/>
+              <rect x="88" y="88" width="14" height="14"/>
+              <rect x="48" y="108" width="14" height="14"/>
+              <rect x="68" y="108" width="14" height="14"/>
+            </g>
+            <rect x="88" y="108" width="14" height="14" fill="#e10600"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Add</dt>
+              <dd>POST /api/v1/calci/add</dd>
+            </div>
+            <div>
+              <dt>Subtract</dt>
+              <dd>POST /api/v1/calci/subtract</dd>
+            </div>
+            <div>
+              <dt>Ports</dt>
+              <dd>page 3000, API 8080</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>Calci is a two-number calculator that shows a Next.js page calling a Go API. You type two numbers, choose Add or Subtract, and the page prints the number the server returns. The root README says no account or database is required.</p>
+          <p>The math runs in Go. <code>frontend/services/calculator.ts</code> posts JSON <code>{"a": …, "b": …}</code> to <code>http://localhost:8080/api/v1/calci/add</code> or <code>/subtract</code>. The handlers bind <code>a</code> and <code>b</code> as <code>float64</code> values, call <code>service.Add</code> or <code>service.Subtract</code>, and respond with <code>{"result": …}</code>. A body that is not JSON gets HTTP 400 and <code>{"error":"invalid request"}</code>. A missing field stays at the Go zero value, <code>0</code>.</p>
+          <p>The page checks the fields before it calls the API. Empty inputs show "Please enter both numbers". Values that are not numbers show "Only numeric values are allowed". During the request the result area says "Calculating...". A failed request shows "Failed to perform addition" or "Failed to perform subtraction". Clear empties both fields, the result, and the error. Before a result exists, the result area shows a hyphen.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Two fields</h3>
+            <p>The form in <code>frontend/components/Calculator.tsx</code> has number inputs labeled First Number and Second Number. The heading on the page is Calculator. The line under it reads "Go + Gin + Next.js Learning Project".</p>
+          </article>
+          <article class="card">
+            <h3>Add and Subtract</h3>
+            <p>Both buttons are disabled while a request is in flight. Add posts to <code>/api/v1/calci/add</code>. Subtract posts to <code>/api/v1/calci/subtract</code>. Those are the only routes <code>router.go</code> registers.</p>
+          </article>
+          <article class="card">
+            <h3>JSON in, one number out</h3>
+            <p>The request model is <code>CalculationRequest</code> with JSON fields <code>a</code> and <code>b</code>. The response model is <code>CalculationResponse</code> with <code>result</code>. The root README uses <code>{"a":8,"b":3}</code> as the example body. Add returns 11. Subtract returns 5.</p>
+          </article>
+          <article class="card">
+            <h3>Browser calls the API</h3>
+            <p>The calculator component is a client component. The fetch runs in the browser, so the Gin CORS middleware applies. <code>AllowOrigins</code> is only <code>http://localhost:3000</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Fixed addresses</h3>
+            <p><code>backend/cmd/server/main.go</code> calls <code>r.Run(":8080")</code>. The frontend constant <code>API_BASE_URL</code> is <code>http://localhost:8080/api/v1/calci</code>. Neither value comes from the environment.</p>
+          </article>
+          <article class="card">
+            <h3>Clear</h3>
+            <p>The Clear button sets both inputs to empty strings, sets the result back to null, and clears the error string. The panel shows a hyphen again. It does not call the API.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this yourself, with the page and the API on your machine. The repo does not name another app that embeds it, and it does not document a deployed host. The page subtitle calls it a learning project for Go, Gin, and Next.js.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Add two numbers</h3>
+            <p>Type both values and press Add. The Go function returns <code>a + b</code>, and the page shows that number.</p>
+          </article>
+          <article class="card">
+            <h3>Subtract two numbers</h3>
+            <p>Press Subtract. The Go function returns <code>a - b</code>. Decimals are allowed because both fields are <code>float64</code>.</p>
+          </article>
+          <article class="card">
+            <h3>See the request</h3>
+            <p>The client sends <code>Content-Type: application/json</code> and a body with <code>a</code> and <code>b</code>. A non-OK response throws, and the page shows the matching failure sentence.</p>
+          </article>
+          <article class="card">
+            <h3>Stay on localhost</h3>
+            <p>The API accepts browser calls only from <code>http://localhost:3000</code>. Opening the page at <code>127.0.0.1:3000</code> is not in that allow list.</p>
+          </article>
+        </div>
+        <p class="prose">There is no login and no stored history. Each result lives in React state until you clear it or leave the page.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <p>Use the root <code>README.md</code>. <code>frontend/README.md</code> is still the create-next-app text. It lists yarn, pnpm, and bun, and it tells you to edit <code>app/page.tsx</code>. <code>package.json</code> has no <code>packageManager</code> field, the lockfile is <code>package-lock.json</code>, and the calculator lives in <code>frontend/components/Calculator.tsx</code>.</p>
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>Go 1.25 or newer. <code>backend/go.mod</code> says <code>go 1.25.0</code>. The root README asks for the same.</li>
+            <li>Node.js 20.9 or newer, with npm. The root README asks for 20.9. The <code>next</code> 16.2.9 entry in <code>frontend/package-lock.json</code> sets <code>engines.node</code> to <code>&gt;=20.9.0</code>. <code>package.json</code> itself has no <code>engines</code> field.</li>
+            <li>Two terminals. The page calls the API, so both processes have to stay up.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy clone commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/Siddhubn/Calci.git
+cd Calci</code></pre>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">API, first terminal</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-api" aria-label="Copy API commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-api">cd backend
+go run ./cmd/server</code></pre>
+        </div>
+        <p><code>go.mod</code> is in <code>backend/</code>, so run this from that directory, as the root README does. The process listens on port 8080. Gin is started with <code>gin.Default()</code>, which adds the logger and recovery middleware.</p>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Page, second terminal</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-web" aria-label="Copy frontend commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-web">cd frontend
+npm ci
+npm run dev</code></pre>
+        </div>
+        <p><code>npm run dev</code> is <code>next dev</code>. Open <code>http://localhost:3000</code>. The same <code>package.json</code> also defines <code>npm run build</code> (<code>next build</code>), <code>npm run start</code> (<code>next start</code>), and <code>npm run lint</code> (<code>eslint</code>). The root README uses the dev script for local work.</p>
+
+        <h3>Environment variables</h3>
+        <p>There are none. No <code>.env</code> file is in the repo, and no Go or TypeScript file reads the environment. <code>frontend/.gitignore</code> ignores <code>.env*</code>, but nothing loads those files. The listen address, the API base URL, and the CORS origin are string literals in the source.</p>
+
+        <p>Then open:</p>
+        <ul class="route-list">
+          <li><code>http://localhost:3000</code> calculator page</li>
+          <li><code>POST http://localhost:8080/api/v1/calci/add</code> JSON <code>{"a":8,"b":3}</code> returns <code>{"result":11}</code></li>
+          <li><code>POST http://localhost:8080/api/v1/calci/subtract</code> the same body returns <code>{"result":5}</code></li>
+        </ul>
+        <p>CORS allows GET, POST, PUT, PATCH, DELETE, and OPTIONS, and it allows the headers Origin, Content-Type, and Authorization. The preflight cache is 12 hours. Only the two POST routes exist.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Go 1.25.0</strong>
+            <p>Module <code>github.com/Siddhubn/calci</code>. The process starts in <code>backend/cmd/server/main.go</code>.</p>
+          </li>
+          <li>
+            <strong>Gin 1.12.0</strong>
+            <p>Router in <code>backend/internal/router/router.go</code>. Handlers in <code>backend/internal/handler/calculator_handler.go</code>. Request and response structs in <code>backend/internal/models/calculator.go</code>.</p>
+          </li>
+          <li>
+            <strong>gin-contrib/cors 1.7.7</strong>
+            <p>Direct requirement in <code>backend/go.mod</code>. One allowed origin: <code>http://localhost:3000</code>.</p>
+          </li>
+          <li>
+            <strong>Next.js 16.2.9</strong>
+            <p>App Router. <code>frontend/app/page.tsx</code> renders the calculator. <code>frontend/next.config.ts</code> exports an empty config object.</p>
+          </li>
+          <li>
+            <strong>React 19.2.4 and TypeScript</strong>
+            <p><code>frontend/components/Calculator.tsx</code> holds the form state. <code>frontend/services/calculator.ts</code> sends the two fetch calls. <code>typescript</code> is <code>^5</code>. <code>tsconfig.json</code> maps <code>@/*</code> to the frontend root.</p>
+          </li>
+          <li>
+            <strong>Tailwind CSS 4</strong>
+            <p><code>frontend/app/globals.css</code> starts with <code>@import "tailwindcss"</code>. PostCSS uses <code>@tailwindcss/postcss</code>. The calculator is styled with Tailwind utility classes.</p>
+          </li>
+          <li>
+            <strong>ESLint 9</strong>
+            <p><code>frontend/eslint.config.mjs</code> uses <code>eslint-config-next</code> 16.2.9 for the core web vitals and TypeScript configs. <code>npm run lint</code> runs <code>eslint</code>.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are gaps already visible in the repo, not a new feature list.</p>
+        </div>
+        <ol class="steps">
+          <li>Replace the scaffold metadata in <code>frontend/app/layout.tsx</code>. The title is still "Create Next App" and the description is still "Generated by create next app". The heading rendered by the calculator is "Calculator".</li>
+          <li>Read the API host and the CORS origin from configuration. <code>API_BASE_URL</code> is fixed to <code>http://localhost:8080/api/v1/calci</code>, <code>AllowOrigins</code> is fixed to <code>http://localhost:3000</code>, and <code>main.go</code> always listens on <code>:8080</code>. No file reads an environment variable.</li>
+          <li>Drop the unused CORS methods and the Authorization header, or add routes that use them. The allow list includes GET, PUT, PATCH, DELETE, and Authorization. The router only registers the two POST handlers, and neither handler reads Authorization.</li>
+          <li>Rewrite <code>frontend/README.md</code> so it matches the root README and the files. It still documents yarn, pnpm, and bun, and it tells you to edit <code>app/page.tsx</code>. That file only imports <code>Calculator</code>.</li>
+          <li>Use the Geist fonts, or stop loading them. <code>layout.tsx</code> loads Geist and Geist Mono through <code>next/font</code>. <code>globals.css</code> sets <code>font-family</code> to Arial, Helvetica, sans-serif, and the calculator markup does not set a font utility.</li>
+          <li>Remove the unused files in <code>frontend/public/</code>: <code>file.svg</code>, <code>globe.svg</code>, <code>next.svg</code>, <code>vercel.svg</code>, and <code>window.svg</code>. No source file references them. <code>frontend/next.config.ts</code> is also still the empty scaffold, with the comment "config options here".</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

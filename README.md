@@ -1,5 +1,7 @@
 # Calci
 
+**Live site:** https://siddhubn.github.io/Calci/
+
 A two-number calculator that shows how to connect a Next.js frontend to a Go API. Enter two numbers, choose **Add** or **Subtract**, and see the server-calculated result. No account or database is required.
 
 ## Run locally
